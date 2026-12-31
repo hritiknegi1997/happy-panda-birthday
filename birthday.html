@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A surprise for you</title>
+<meta name="claude:search" content="A tap-to-open gift box for Panda that reveals a cute birthday countdown to 25 January 2027. Tapping the hearts shows sweet messages, and a happy birthday greeting appears on the day.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ffdbe6;--ink:#5b1d45;--card:#fff;--box:#ff5c8a;--lid:#e93d72;--rib:#ffd166}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2b1030;--ink:#ffe3ee;--card:#48204d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2b1030;--ink:#ffe3ee;--card:#48204d}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:20px;overflow-x:hidden}
+main{width:100%;max-width:380px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 8px}
+p{font-size:1.15rem;margin:8px 0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+#gift{width:220px;height:230px;position:relative;margin:30px auto;display:block;animation:wiggle 2s infinite}
+#gift span{position:absolute;display:block}
+.box{left:20px;bottom:0;width:180px;height:140px;background:var(--box);border-radius:8px 8px 24px 24px}
+.lid{left:5px;top:55px;width:210px;height:44px;background:var(--lid);border-radius:12px}
+.rib{left:96px;top:55px;width:28px;height:175px;background:var(--rib)}
+.bow{left:62px;top:5px;font-size:64px;line-height:1}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}84%{transform:rotate(6deg)}92%{transform:rotate(-3deg)}}
+#time{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+#time div{background:var(--card);border-radius:28px;padding:12px}
+#time b{display:block;font-size:3rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+#heart{font-size:56px}
+#msg{min-height:3.4em}
+.fly{position:fixed;bottom:-40px;font-size:28px;animation:up 3s ease-in forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#gift,.fly{animation:none}.fly{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="closed">
+<h1>Hey Panda 🐼, I have something for you</h1>
+<button id="gift" aria-label="Open your gift">
+<span class="box"></span><span class="lid"></span><span class="rib"></span><span class="bow">🎀</span>
+</button>
+<p>Tap the gift to open it 💕</p>
+</section>
+<section id="open" hidden>
+<h1 id="title">Panda, your birthday is coming! 🎂</h1>
+<p>25 January 2027</p>
+<div id="time">
+<div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div>
+<div><b id="m">0</b>minutes</div><div><b id="s">0</b>seconds</div>
+</div>
+<button id="heart" aria-label="Tap for a sweet message">💖</button>
+<p id="msg" aria-live="polite">Tap the heart</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const start=new Date(2027,0,25),end=new Date(2027,0,26);
+const notes=["You are my favourite person 🥰","Your smile makes my day ☀️","I’m so lucky to have you 🍀","I can’t wait to celebrate you 🎉","I love you more every second 💞"];
+let n=0;
+function burst(){for(let i=0;i<14;i++){const e=document.createElement('span');e.className='fly';e.textContent=['💖','🎈','✨','🌸'][i%4];e.style.left=Math.random()*92+'vw';e.style.animationDelay=Math.random()+'s';document.body.append(e);setTimeout(()=>e.remove(),4500)}}
+function tick(){
+const now=new Date(),left=Math.max(0,Math.floor((start-now)/1000));
+$('d').textContent=Math.floor(left/86400);
+$('h').textContent=Math.floor(left/3600)%24;
+$('m').textContent=Math.floor(left/60)%60;
+$('s').textContent=left%60;
+if(!left){$('time').hidden=true;$('title').textContent=now<end?'Happy birthday, Panda! 🥳':'Panda, I hope your birthday was magical 💖'}
+}
+$('gift').onclick=()=>{$('closed').hidden=true;$('open').hidden=false;burst()};
+$('heart').onclick=()=>{$('msg').textContent=notes[n++%notes.length];burst()};
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
